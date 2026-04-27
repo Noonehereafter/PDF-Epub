@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Output and work directories
+data/work/
+data/output/
+
+# Environment files
+.env
+
+# Virtual environments
+.venv/
+venv/
+ENV/
