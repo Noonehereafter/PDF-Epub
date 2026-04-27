@@ -1,0 +1,3 @@
+engine: ocrmypdf
+psm: 3
+langs: ["eng", "vie"]

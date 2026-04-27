@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf2epub_skill"
+version = "0.1.0"
+authors = [
+  { name="Agent", email="agent@example.com" },
+]
+description = "A skill to extract PDF to EPUB."
+requires-python = ">=3.10"
+dependencies = [
+    "pymupdf",
+    "pypdfium2",
+    "opencv-python",
+    "pillow",
+    "ebooklib",
+    "ocrmypdf"
+]
