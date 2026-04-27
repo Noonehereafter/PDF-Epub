@@ -2,6 +2,7 @@ import argparse
 import sys
 import json
 import os
+from typing import Optional, Callable
 from src.pdf2epub.stages.detect import detect_document
 from src.pdf2epub.stages.ocr import ocr_document
 from src.pdf2epub.stages.parse import parse_page
@@ -10,7 +11,7 @@ from src.pdf2epub.stages.translate import translate_semantic_ir
 from src.pdf2epub.stages.compose_epub import compose_epub
 from src.pdf2epub.stages.validate import validate_epub
 
-def run_pipeline(pdf_path: str, output_epub: str, target_lang: str = "vi"):
+def run_pipeline(pdf_path: str, output_epub: str, target_lang: str = "vi", external_translator: Optional[Callable[[str, str], str]] = None):
     print(f"Running pipeline for {pdf_path}...")
 
     if not os.path.exists(pdf_path):
@@ -50,7 +51,11 @@ def run_pipeline(pdf_path: str, output_epub: str, target_lang: str = "vi"):
 
     # Stage 6: Translate
     print(f"Stage 6: Translating to {target_lang}...")
-    trans_ir = translate_semantic_ir(sem_ir, target_lang)
+    if external_translator:
+        print("Note: Delegating text to external translation skill.")
+    else:
+        print("Note: No external translator hooked. Using mock translation.")
+    trans_ir = translate_semantic_ir(sem_ir, target_lang, translator_callback=external_translator)
 
     # Stage 7: Compose EPUB
     print("Stage 7: Composing EPUB...")
@@ -69,7 +74,9 @@ def main():
     parser.add_argument("--lang", default="vi", help="Target language (default: vi)")
     args = parser.parse_args()
 
-    run_pipeline(args.pdf, args.output, args.lang)
+    # In a full Antigravity integration, you would import the external translation skill here
+    # and pass it to the pipeline. For CLI usage, we leave it as None (mock).
+    run_pipeline(args.pdf, args.output, args.lang, external_translator=None)
 
 if __name__ == "__main__":
     main()
